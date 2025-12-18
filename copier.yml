@@ -1,0 +1,130 @@
+# Configuration Copier pour le template de services
+_min_copier_version: "9.0.0"
+
+# Questions posées lors de la génération du projet
+app_name:
+  type: str
+  help: "Nom de l'application (utilisé pour le dossier et le package)"
+  default: "oxiliere"
+  validator: "{% if not app_name %}Le nom de l'application est requis{% endif %}"
+
+app_display_name:
+  type: str
+  help: "Nom d'affichage de l'application"
+  default: "{{ app_name | title | replace('_', ' ') | replace('-', ' ') }}"
+
+app_description:
+  type: str
+  help: "Description de l'application"
+  default: "Une application moderne construite avec SvelteKit"
+
+author_name:
+  type: str
+  help: "Nom de l'auteur"
+  default: "Oxiliere"
+
+author_email:
+  type: str
+  help: "Email de l'auteur"
+  default: "dev@oxiliere.com"
+
+author_github:
+  type: str
+  help: "Nom d'utilisateur GitHub"
+  default: "oxiliere"
+
+# Configuration de l'API
+api_base_url:
+  type: str
+  help: "URL de base de l'API principale"
+  default: "http://localhost:8000"
+
+api_auth_url:
+  type: str
+  help: "URL de l'API d'authentification"
+  default: "http://localhost:8000"
+
+auth_base_url:
+  type: str
+  help: "URL de base pour l'interface d'authentification"
+  default: "http://localhost:5173"
+
+logout_redirect_url:
+  type: str
+  help: "URL de redirection après déconnexion"
+  default: "http://localhost:5173/auth/login"
+
+# Options de configuration
+use_query:
+  type: bool
+  help: "Activer les chargement de données ?"
+  default: false
+
+# Variable dérivée pour la configuration des queries
+query_enabled:
+  type: str
+  default: "{% if use_query %}browser{% else %}false{% endif %}"
+  when: false
+
+# Configuration du projet
+project_version:
+  type: str
+  help: "Version initiale du projet"
+  default: "0.0.1"
+
+license:
+  type: str
+  help: "Licence du projet"
+  default: "MIT"
+  choices:
+    - MIT
+    - Apache-2.0
+    - GPL-3.0
+    - BSD-3-Clause
+    - Proprietary
+
+_message_after_copy: |
+  ✨ Projet {{ app_display_name }} créé avec succès !
+  
+  📁 Répertoire : {{ _copier_conf.dst_path }}/{{ app_name }}
+  
+  🚀 Prochaines étapes :
+  
+  1. Accédez au répertoire du projet :
+     cd {{ app_name }}
+  
+  2. Installez les dépendances :
+     pnpm install
+  
+  3. Copiez le fichier d'environnement :
+     cp .env.example .env
+  
+  4. Configurez vos variables d'environnement dans .env
+  
+  5. Lancez le serveur de développement :
+     pnpm dev
+  
+  📚 Documentation : https://kit.svelte.dev/
+  
+  Bon développement ! 🎉
+
+# Exclusions
+_exclude:
+  - "copier.yml"
+  - ".git"
+  - ".gitignore"
+  - "*.pyc"
+  - "__pycache__"
+  - "node_modules"
+  - ".DS_Store"
+  - "*.log"
+
+# Jinja extensions
+_templates_suffix: .jinja
+_envops:
+  block_start_string: "{%"
+  block_end_string: "%}"
+  variable_start_string: "{{"
+  variable_end_string: "}}"
+  comment_start_string: "{#"
+  comment_end_string: "#}"
