@@ -29,7 +29,7 @@ Un template moderne et complet pour créer rapidement des applications web avec 
 pip install copier
 
 # Générer un nouveau projet à partir du template
-copier copy gh:edimedia/oxtemplate mon-nouveau-projet
+copier copy gh:oxiliere/oxtemplate mon-nouveau-projet
 
 # Ou depuis un chemin local
 copier copy /chemin/vers/oxtemplate mon-nouveau-projet
@@ -39,7 +39,7 @@ copier copy /chemin/vers/oxtemplate mon-nouveau-projet
 
 ```bash
 # Cloner le template
-git clone https://github.com/edimedia/oxtemplate.git
+git clone https://github.com/oxiliere/oxtemplate.git
 cd oxtemplate/{{app_name}}
 
 # Installer les dépendances
